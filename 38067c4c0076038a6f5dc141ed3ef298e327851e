@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26152136",
+ "email": "morgan.dailey0326@gmail.com",
+ "head": "38067c4c0076038a6f5dc141ed3ef298e327851e",
+ "base": "bd6830178d95a80535b6b1c5dc795c68fdcafa7c",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "38e6faa55aff312dcec39215beb473a5dcd70312557672720f6d6fd7ed77249d",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 154,
+   "exercise": "2.4",
+   "quote": "  when(state === DivState.Setup) {",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "在 `Setup` 這個狀態做，是因為除法器要先把負數變成正數才會算。如果改在 Idle 做，`quotient` 暫存器裡還沒有被除數，就沒有東西可以變成正數。如果改在 Iterate 做，每個 cycle 都會再變一次號，`quotient` 和 `divisor` 做到一半的值會一直被改掉，結果就錯了。"
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+   "line": 178,
+   "exercise": "2.1",
+   "quote": "      Kind.Jal    -> writes(ResultSource.Link).copy(jal = true),",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "這一行決定 jal 這種指令要寫 rd，寫入的值來自 Link，並且把 jal 這個旗子打開。這是單週期 CPU，一條 jal 指令從解碼到寫回都在同一個 cycle，所以它的值就在 jal 執行的那個 cycle 有用。讀它的訊號有 `rd_source`、`jal` 和 `rd_write`。"
+  }
+ ],
+ "answered_at": "2026-12-20T14:25:41+0800"
+}
