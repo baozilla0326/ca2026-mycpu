@@ -1,0 +1,43 @@
+{
+ "schema": 2,
+ "student": "N26152136",
+ "email": "morgan.dailey0326@gmail.com",
+ "head": "3939b606fbb4b192bf42231e672769c1c7872213",
+ "base": "38067c4c0076038a6f5dc141ed3ef298e327851e",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "a384f567ddcb5d8ca4c7e9813eea33ff7e40f75801535137ea4164f9f55a3817",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 134,
+   "exercise": "5.1",
+   "quote": "  io.core.resp.bits.error := resp =/= Axi4Lite.Resp.Okay.U",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "輸入例子：CPU 讀寫一個沒有裝置的地址，crossbar 回 DECERR，這時 resp 不是 Axi4Lite.Resp.Okay，所以 io.core.resp.bits.error 變成 1；SLVERR 也一樣。如果這一行寫錯，error 永遠是 0，CPU 就收不到錯誤。Axi4LiteMasterSpec 裡的 \"report SLVERR and DECERR as an error, from the channel of the transaction\" 會失敗，因為它預期 SLVERR 和 DECERR 時 error 是 true。"
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 183,
+   "exercise": "5.6",
+   "quote": "    }.otherwise {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "這一行（.otherwise）決定當 h_last 不成立、也就是這一行還沒掃完時，h 往右走一格（h := h + 1.U），v 不動。它只在 tick 的那個 cycle 有用，也就是每個像素一次，其他 cycle 什麼都不改。會讀 h 的訊號例如 h_active，用 h < HVisible.U 判斷這個像素在不在可見範圍。"
+  }
+ ],
+ "answered_at": "2026-12-20T19:53:27+0800"
+}
