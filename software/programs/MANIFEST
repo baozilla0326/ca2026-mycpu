@@ -49,3 +49,4 @@ t3q3late   privileged T3
 t3q1       privileged T3
 t4q2       user     T4
 t4q3       privileged T4
+t5q3       privileged T5
