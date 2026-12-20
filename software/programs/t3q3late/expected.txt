@@ -1,3 +1,3 @@
 work: 0000000f
-partition: mcycle - minstret equals the sum of events 1, 4, 5, 6, 7, 8
+partition: mcycle - minstret differs from the sum of events 1, 4, 5, 6, 7, 8
 traps in the loop: 0

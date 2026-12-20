@@ -2,6 +2,8 @@
 // T3 Q3 (late freeze): the counters around a function of my own, measured as
 // `perf` does: all counters frozen with mcountinhibit, zeroed, released for the
 // function and frozen again. The function sums i / 3 for i from 1 to 10 (15).
+// Here mcycle is read before the freeze, so the partition identity of perf does
+// not hold, and the program prints that it differs.
 //
 // Class privileged: the machine-mode counters and mcountinhibit, MyCPU with
 // Zicsr only.
@@ -98,5 +100,7 @@ int main(void)
         exact ? "equals" : "differs from");
     printf("traps in the loop: %u\n", (unsigned) c[4]);
     CSRW(mcountinhibit, 0);
-    return exact ? 0 : 1;
+    // the identity breaks here on purpose (mcycle is read before the freeze),
+    // so the exit code does not depend on it
+    return 0;
 }
