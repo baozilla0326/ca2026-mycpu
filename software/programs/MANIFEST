@@ -47,3 +47,4 @@ quiz-enc   user     T1
 t3q3       privileged T3
 t3q3late   privileged T3
 t3q1       privileged T3
+t4q2       user     T4
